@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير منصات التعلم الالكتروني</title>
+
+    <style>
+      
+        :root {
+            --page: #fbeff3;
+            --box: #ffffff;
+            --dark-green: #8e4a63;
+            --green: #c2788f;
+            --orange: #e5a4b8;
+            --ink: #46303a;
+        }
+
+        :root[data-theme="night"] {
+            --page: #251720;
+            --box: #37222e;
+            --dark-green: #eba9be;
+            --green: #d4879e;
+            --orange: #f2c4d2;
+            --ink: #f3e3ea;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--page);
+            color: var(--ink);
+            font-family: Tahoma, Arial, sans-serif;
+            line-height: 2;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        
+        header {
+            background: var(--box);
+            border-top: 8px solid var(--green);
+            border-radius: 0 0 16px 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            color: var(--dark-green);
+            font-size: 1.9rem;
+            margin: 5px 0 15px;
+        }
+
+        .student {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .student p {
+            background: var(--page);
+            border: 2px dashed var(--orange);
+            border-radius: 30px;
+            padding: 2px 18px;
+            margin: 0;
+        }
+
+    
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            background: var(--orange);
+            color: #1f1f1f;
+            font-weight: bold;
+            font-size: 1rem;
+            border: 2px solid var(--orange);
+            border-radius: 30px;
+            padding: 8px 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: transparent;
+            color: var(--orange);
+        }
+
+        
+        .hello {
+            background: var(--green);
+            color: #fff;
+            font-weight: bold;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 15px 0 0;
+            animation: show 0.8s;
+        }
+
+        .hello[hidden] {
+            display: none;
+        }
+
+        @keyframes show {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+   
+        section {
+            margin: 25px 0;
+            padding-right: 18px;
+            border-right: 6px solid var(--green);
+        }
+
+        h2 {
+            color: var(--dark-green);
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+
+        h3 {
+            color: var(--orange);
+            font-size: 1.3rem;
+        }
+
+        p {
+            font-size: 1.05rem;
+        }
+
+      
+        ul {
+            background: var(--box);
+            border-radius: 12px;
+            padding: 15px 40px;
+        }
+
+        li::marker {
+            color: var(--orange);
+        }
+
+        li:last-child {
+            margin-bottom: 0;
+        }
+
+        a {
+            color: var(--green);
+        }
+
+    
+        table {
+            width: 100%;
+            border-spacing: 0;
+            text-align: center;
+            background: var(--box);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th {
+            background: var(--green);
+            color: #fff;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--orange);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+      
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 20px auto;
+            border: 4px solid var(--orange);
+            border-radius: 50% 50% 12px 12px;
+        }
+
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.4rem;
+            }
+            section {
+                padding-right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>دور منصات التعلم الالكتروني في تسهيل العملية التعليمية</h1>
+        <div class="student">
+            <p><strong>اسم الطالبة:</strong> حبيبة محمود امين الدميري</p>
+            <p><strong>الرقم الجامعي :</strong> 2502804</p>
+        </div>
+
+        <div class="btn-row">
+            <button id="helloBtn">اضغط للترحيب</button>
+            <button id="nightBtn">الوضع الليلي</button>
+            <button id="featuresBtn" aria-expanded="true" aria-controls="features">إخفاء المميزات</button>
+        </div>
+        <p id="helloText" class="hello" role="status" aria-live="polite" hidden></p>
+    </header>
+
+    <main>
+        <section>
+            <h2>المقدمة</h2>
+            <p>شهد قطاع التعليم في السنوات الأخيرة طفرة هائلة بفضل دخول التكنولوجيا الحديثة والذكاء الاصطناعي في الفصول الدراسية. ولم يعد التعلم مقصوراً على القاعات التقليدية، بل ظهرت "منصات التعلم الإلكتروني" كأداة محورية لربط المعلمين بالطلاب، ومن أبرز هذه المنصات وأكثرها انتشاراً منصة Google Classroom. تأتي هذه المنصة لتلغي الحواجز الزمنية والمكانية، مساهمة في تسهيل التواصل، توزيع المهام، ورفع كفاءة العملية التعليمية برمتها.</p>
+        </section>
+
+        <section>
+            <h2>عرض الموضوع</h2>
+            <p>تلعب منصات التعلم الإلكتروني دوراً أساسياً في تغيير شكل التعليم اليومي. فهي توفر بيئة رقمية آمنة تتيح للمعلمين رفع الواجبات، والمناهج، والاختبارات، بينما يتمكن الطلاب من تسليم مهامهم ومتابعة تقييماتهم بشكل فوري ومنظم</p>
+
+            <div id="features">
+                <h3>اهم مميزات استخدام المنصات التعليمية</h3>
+                <ul>
+                    <li><strong>المرونة وسهولة الوصول :</strong> امكانية متابعة الدروس والمهام في اي وقت ومن اي مكان</li>
+                    <li><strong>التنظيم الفعال:</strong> حفظ الملفات والواجبات في مكان واحد دون ضياع الورق</li>
+                    <li><strong>التواصل المستمر:</strong> اتاحة التعليقات المباشرة والنقاشات بين الطالب والمعلم خارج اوقات المحاضرات الرسمية</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>جدول مقارنة عناصر المنصة</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>عنصر النظام</th>
+                        <th>الوظيفة والمسؤولية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>المعلم (Teacher)</td>
+                        <td>رفع الواجبات، تصميم المناهج، وتقييم الطلاب.</td>
+                    </tr>
+                    <tr>
+                        <td>الطالب (Student)</td>
+                        <td>تسليم المهام، متابعة الاختبارات، والتفاعل الفوري.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <img src="pho1.jpg" alt="مخطط توضيحي يوضح مكونات نظام ادارة التعلم وتفاعل المعلمين والطلاب" width="300">
+        </section>
+
+        <section>
+            <h2>الخاتمة</h2>
+            <p>في الختام، أصبحت منصات التعلم الإلكتروني مثل Google Classroom ضرورة حتمية وليست مجرد رفاهية تكنولوجية. فهي لا تسهم فقط في توفير الوقت والجهد، بل تعد الطلاب للتعامل مع بيئة العمل الحديثة التي تعتمد كلياً على التكنولوجيا والمنصات الرقمية. وإن دمج هذه الأدوات بالتعليم يمثل خطوة أساسية نحو مستقبل تعليمي أكثر كفاءة ومرونة.</p>
+        </section>
+
+        <section>
+            <h2>المراجع</h2>
+            <ul>
+                <li><a href="https://support.google.com/edu/classroom" target="_blank" rel="noopener">موقع جوجل التعليمي والدعم الفني لمنصة الفصول الدراسية: Google Classroom Support</a></li>
+                <li><a href="https://en.wikipedia.org/wiki/Educational_technology" target="_blank" rel="noopener">مقالات وأبحاث تقنية حول تأثير منصات E-Learning في تطوير التعليم: Wikipedia - Educational Technology</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        var helloBtn = document.getElementById("helloBtn");
+        var nightBtn = document.getElementById("nightBtn");
+        var featuresBtn = document.getElementById("featuresBtn");
+        var helloText = document.getElementById("helloText");
+        var features = document.getElementById("features");
+
+
+        helloBtn.addEventListener("click", function () {
+            var hour = new Date().getHours();
+            var word;
+            if (hour < 12) {
+                word = "صباح النور";
+            } else if (hour < 18) {
+                word = "نهارك سعيد";
+            } else {
+                word = "مساء الخير";
+            }
+            helloText.textContent = word + " ✨ نتمنى لك قراءة ممتعة في تقريري";
+            helloText.removeAttribute("hidden");
+        });
+
+       
+        function setNight(mode) {
+            document.documentElement.setAttribute("data-theme", mode);
+            nightBtn.textContent = mode === "night" ? "الوضع النهاري" : "الوضع الليلي";
+            try {
+                localStorage.setItem("mode", mode);
+            } catch (e) {
+                
+            }
+        }
+
+        nightBtn.addEventListener("click", function () {
+            var now = document.documentElement.getAttribute("data-theme");
+            setNight(now === "night" ? "day" : "night");
+        });
+
+
+        featuresBtn.addEventListener("click", function () {
+            if (features.hasAttribute("hidden")) {
+                features.removeAttribute("hidden");
+                featuresBtn.textContent = "إخفاء المميزات";
+                featuresBtn.setAttribute("aria-expanded", "true");
+            } else {
+                features.setAttribute("hidden", "");
+                featuresBtn.textContent = "إظهار المميزات";
+                featuresBtn.setAttribute("aria-expanded", "false");
+            }
+        });
+
+
+        try {
+            var savedMode = localStorage.getItem("mode");
+            if (savedMode) {
+                setNight(savedMode);
+            }
+        } catch (e) {
+      
+        }
+    </script>
+</body>
+</html>
